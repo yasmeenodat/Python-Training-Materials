@@ -18,10 +18,10 @@ backup_logs = [101, 102, 103]
 alias_logs = primary_logs
 
 # Point 2: Comparison operators (>=, >, <=, !=, ==)
-# - `is_overheating`: check if `sensor_temp` is greater than or equal to `max_threshold`
-# - `is_above_min`: check if `sensor_temp` is strictly greater than `min_threshold`
-# - `is_temp_safe`: check if `sensor_temp <= max_threshold` AND `sensor_temp != 0`
-# - `same_log_values`: check if `primary_logs` equals `backup_logs` (==)
+is_overheating = sensor_temp >= max_threshold
+is_above_min = sensor_temp > min_threshold 
+is_temp_safe = sensor_temp <= max_threshold  and sensor_temp != 0
+same_log_values = primary_logs == backup_logs
 # is_overheating = ...
 # is_above_min = ...
 # is_temp_safe = ...
@@ -31,24 +31,24 @@ alias_logs = primary_logs
 # - `full_access`: True only if BOTH `is_admin` and `is_active` are True
 # - `partial_access`: True if EITHER `is_admin` or `is_active` is True
 # - `account_disabled`: Reverse `is_active` using `not`
-# full_access = ...
-# partial_access = ...
-# account_disabled = ...
+full_access = is_admin and is_active
+partial_access = is_admin or is_active
+account_disabled = not is_active
 
 # Point 4: Identity operators (is, is not)
-# - `is_same_object_alias`: check if `primary_logs is alias_logs`
-# - `is_different_object_backup`: check if `primary_logs is not backup_logs`
+is_same_object_alias = primary_logs is alias_logs 
+is_different_object_backup = primary_logs is not backup_logs 
 # is_same_object_alias = ...
 # is_different_object_backup = ...
 
 # Point 5: Membership operators (in, not in)
 # - `is_user_allowed`: check if `current_user` is `in` `allowed_users`
 # - `is_guest_blocked`: check if `guest_user` is `not in` `allowed_users`
-# is_user_allowed = ...
-# is_guest_blocked = ...
+is_user_allowed = current_user in allowed_users
+is_guest_blocked = guest_user not in allowed_users
 
-# Point 6: Print the security report in the exact format below:
-# Overheating: False | Above Min: True | Temp Safe: True
-# Full Access: False | Partial Access: True | Account Disabled: True
-# Same Log Values (==): True | Alias Same Object (is): True | Backup Different Object (is not): True
+print(f"Overheating: {is_overheating} | Above Min: {is_above_min} | Temp Safe: {is_temp_safe}")
+print(f"Full Access: {full_access} | Partial Access: {partial_access} | Account Disabled: {account_disabled}")
+print(f"Same Log Values (==): {same_log_values} | Alias Same Object (is): {is_same_object_alias} | Backup Different Object (is not): {is_different_object_backup}")
+print(f"Current User Allowed (in): {is_user_allowed} | Guest Blocked (not in): {is_guest_blocked}")
 # Current User Allowed (in): True | Guest Blocked (not in): True
